@@ -1,0 +1,11 @@
+{
+  "name": "text-repeat-js",
+  "version": "1.0.0",
+  "description": "Repeat text with separators and numbering in JavaScript. No dependencies.",
+  "type": "module",
+  "exports": "./index.js",
+  "scripts": { "test": "node --test" },
+  "homepage": "https://textrepeattool.com",
+  "license": "MIT",
+  "private": true
+}
