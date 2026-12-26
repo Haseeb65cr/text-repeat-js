@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>text-repeat-js demo: repeat text in JavaScript</title>
+<meta name="description" content="Try text-repeat-js in the browser: repeat any text with a separator and numbering, and see the code that does it.">
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 20px;color:#1c2321;background:#fbfcfb}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #9aa8a2;border-radius:6px;background:#fff;color:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+pre{background:#eef3f0;padding:14px;border-radius:6px;overflow:auto}
+a{color:#0b6b4f}
+</style>
+</head>
+<body>
+<h1>text-repeat-js</h1>
+<p>One small JavaScript file that repeats text, with a separator and optional numbering. Change the fields and the result updates.</p>
+<label for="t">Text</label><input id="t" value="Guest">
+<label for="n">Copies (up to 1,000 in this demo)</label><input id="n" type="number" min="1" max="1000" value="5">
+<label for="s">Separator (\n means a new line)</label><input id="s" value="\n">
+<label><input id="u" type="checkbox" checked>Number each copy</label>
+<label for="o">Result</label><textarea id="o" rows="8" readonly></textarea>
+<h2>The code for this result</h2>
+<pre><code id="c"></code></pre>
+<p>Get the file from <a href="https://github.com/Haseeb65cr/text-repeat-js">the GitHub repository</a>. It is free under the MIT license.</p>
+<p>Need more copies, emoji or a download, without writing code? Use <a href="https://textrepeattool.com/">Text Repeater</a>, the online tool this file was made alongside. There is also a guide on <a href="https://textrepeattool.com/guides/repeat-string-in-python-javascript">repeating a string in Python and JavaScript</a>.</p>
+<script type="module">
+import { repeatText } from "./index.js";
+const $ = (id) => document.getElementById(id);
+function run() {
+  const count = Math.min(1000, Math.max(1, Math.floor(Number($("n").value)) || 1));
+  const separator = $("s").value.replaceAll("\\n", "\n");
+  const numbered = $("u").checked;
+  $("o").value = repeatText($("t").value, count, { separator, numbered });
+  $("c").textContent = `repeatText(${JSON.stringify($("t").value)}, ${count}, ${JSON.stringify({ separator, numbered })});`;
+}
+for (const id of ["t", "n", "s", "u"]) $(id).addEventListener("input", run);
+run();
+</script>
+</body>
+</html>

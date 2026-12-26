@@ -2,6 +2,8 @@
 
 Repeat text in JavaScript, with a separator and optional numbering. One small file, no dependencies. Works in Node and in the browser.
 
+Try it in the browser: [live demo](https://haseeb65cr.github.io/text-repeat-js/).
+
 Want the result without writing code? Use the free online version: [Text Repeater](https://textrepeattool.com).
 
 ## Use it
